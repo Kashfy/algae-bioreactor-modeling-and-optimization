@@ -53,3 +53,7 @@ This project uses the ATP3 Unified Field Study Data, credited to DOE/NREL/Allian
 > Wolfrum, Ed, Eric Knoshaug, Lieve Laurens, Valerie Harmon, Thomas Dempster, John McGowan, Theresa Rosov, David Cardello, Sarah Arrowsmith, Sarah Kempkes, Maria Bautista, Tryg Lundquist, Braden Crowe, Garrett Murawsky, Eric Nicolai, Egan Rowe, Emily Knurek, Reyna Javar, Marcela Saracco Alvarez, Steve Schlosser, Mary Riddle, Chris Withstandley, Yongsheng Chen, Steven Van Ginkel, Thomas Igou, Chunyan Xu, and Zixuan Hu. 2017. "ATP3 Unified Field Study Data." NLR Data Catalog. Golden, CO: National Laboratory of the Rockies. DOI: [10.7799/1400389](https://doi.org/10.7799/1400389).
 
 The data has its own terms, in [`DATA_LICENSE.txt`](datasets/ATP3_UFS_Data/DATA_LICENSE.txt) and [`NOTICE.txt`](datasets/ATP3_UFS_Data/NOTICE.txt). `KA32_pond_clean.csv` is a filtered subset of the pond operational data. The same terms apply to it and to the CSV copies in the notebook folders.
+
+## License
+
+The code and notebooks are released under the [MIT License](LICENSE). The ATP3 data is not covered by it and keeps its own terms, described above.
