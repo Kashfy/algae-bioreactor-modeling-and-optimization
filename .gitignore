@@ -4,8 +4,5 @@
 __pycache__/
 .venv/
 
-# Over the GitHub file size limit, the zipped copy is tracked instead
-datasets/ATP3_UFS_Data/ATP3-UFS-Instrumentation.csv
-
 # Working copies made when running the notebooks
 initial_analysis/*.csv
