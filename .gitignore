@@ -4,6 +4,8 @@
 __pycache__/
 .venv/
 
-# Data is downloaded or generated locally, see README
-*.csv
-datasets/ATP3_UFS_Data/
+# About 100 MB, download with datasets/data_source_scraper.py
+datasets/ATP3_UFS_Data/ATP3-UFS-Instrumentation.csv
+
+# Working copies made when running the notebooks
+initial_analysis/*.csv
