@@ -3,6 +3,3 @@
 .ipynb_checkpoints/
 __pycache__/
 .venv/
-
-# Working copies made when running the notebooks
-initial_analysis/*.csv

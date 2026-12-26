@@ -10,8 +10,9 @@ The current work predicts biomass concentration (AFDW, g/L) for the KA32 strain 
 |---|---|
 | `datasets/ATP3_UFS_Data/` | ATP3 UFS dataset, data definitions, and license |
 | `datasets/data_source_scraper.py` | Downloads the dataset files from the source |
-| `initial_analysis/` | Exploratory analysis, data cleaning, OLS theory, and a first model |
-| `linear_regression/` | Linear regression baseline with scikit-learn, and the cleaned KA32 data |
+| `Cleaned Data/` | Cleaned KA32 pond data |
+| `initial_analysis/` | Exploratory analysis, data cleaning, OLS theory, and a first model, with the CSVs it uses |
+| `linear_regression/` | Linear regression baseline with scikit-learn, with the CSV it uses |
 | `Project_plan.md` | Roadmap and validation rules |
 
 ## Current results
@@ -28,14 +29,13 @@ Predicting a constant gives a test RMSE of 0.1128 g/L, so the linear model impro
 
 ## Running the notebooks
 
-From the repository root:
+Each notebook folder contains the CSV files its notebook needs, so the notebooks run as is after installing the requirements:
 
 ```bash
 pip install -r requirements.txt
-cp datasets/ATP3_UFS_Data/ATP3-UFS-HarvestData.csv datasets/ATP3_UFS_Data/ATP3-UFS-PondOperationalData.csv initial_analysis/
 ```
 
-`linear_regression/linear_regression.ipynb` runs as is, using the included `KA32_pond_clean.csv`. To regenerate that file, run `initial_analysis/initial_analysis.ipynb` and copy its output into `linear_regression/`.
+`initial_analysis/initial_analysis.ipynb` also writes the cleaned dataset, `KA32_pond_clean.csv`.
 
 The detailed instrumentation data (`ATP3-UFS-Instrumentation.csv`, 106 MB) is stored with [Git LFS](https://git-lfs.com). Install Git LFS before cloning, or run `git lfs install` and `git lfs pull` afterwards, to get the full file. The notebooks do not use it.
 
@@ -52,4 +52,4 @@ This project uses the ATP3 Unified Field Study Data, credited to DOE/NREL/Allian
 
 > Wolfrum, Ed, Eric Knoshaug, Lieve Laurens, Valerie Harmon, Thomas Dempster, John McGowan, Theresa Rosov, David Cardello, Sarah Arrowsmith, Sarah Kempkes, Maria Bautista, Tryg Lundquist, Braden Crowe, Garrett Murawsky, Eric Nicolai, Egan Rowe, Emily Knurek, Reyna Javar, Marcela Saracco Alvarez, Steve Schlosser, Mary Riddle, Chris Withstandley, Yongsheng Chen, Steven Van Ginkel, Thomas Igou, Chunyan Xu, and Zixuan Hu. 2017. "ATP3 Unified Field Study Data." NLR Data Catalog. Golden, CO: National Laboratory of the Rockies. DOI: [10.7799/1400389](https://doi.org/10.7799/1400389).
 
-The data has its own terms, in [`DATA_LICENSE.txt`](datasets/ATP3_UFS_Data/DATA_LICENSE.txt) and [`NOTICE.txt`](datasets/ATP3_UFS_Data/NOTICE.txt). `linear_regression/KA32_pond_clean.csv` is a filtered subset of the pond operational data, and the same terms apply to it.
+The data has its own terms, in [`DATA_LICENSE.txt`](datasets/ATP3_UFS_Data/DATA_LICENSE.txt) and [`NOTICE.txt`](datasets/ATP3_UFS_Data/NOTICE.txt). `KA32_pond_clean.csv` is a filtered subset of the pond operational data. The same terms apply to it and to the CSV copies in the notebook folders.
