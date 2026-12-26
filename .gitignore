@@ -4,7 +4,7 @@
 __pycache__/
 .venv/
 
-# About 100 MB, download with datasets/data_source_scraper.py
+# Over the GitHub file size limit, the zipped copy is tracked instead
 datasets/ATP3_UFS_Data/ATP3-UFS-Instrumentation.csv
 
 # Working copies made when running the notebooks

@@ -37,7 +37,11 @@ cp datasets/ATP3_UFS_Data/ATP3-UFS-HarvestData.csv datasets/ATP3_UFS_Data/ATP3-U
 
 `linear_regression/linear_regression.ipynb` runs as is, using the included `KA32_pond_clean.csv`. To regenerate that file, run `initial_analysis/initial_analysis.ipynb` and copy its output into `linear_regression/`.
 
-The detailed instrumentation file (`ATP3-UFS-Instrumentation.csv`, about 100 MB) is not included and is not used by the notebooks. To get it, run `python data_source_scraper.py` from `datasets/`.
+The detailed instrumentation data is zipped because the CSV exceeds GitHub's 100 MB file limit. The notebooks do not use it, and pandas can read it without unzipping:
+
+```python
+pd.read_csv('datasets/ATP3_UFS_Data/ATP3-UFS-Instrumentation.zip')
+```
 
 ## Planned work
 
