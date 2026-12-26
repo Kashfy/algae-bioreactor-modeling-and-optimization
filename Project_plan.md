@@ -1,0 +1,107 @@
+# Algae Cultivation and Bioreactor — Machine Learning Roadmap
+
+## Objective
+
+Develop an understanding of machine learning from both a mathematical and an implementation perspective, using the ATP3 UFS algae cultivation dataset. The eventual research goal is to use Gaussian process regression (GPR) and Bayesian optimization (BO) to investigate cultivation conditions, and to develop the skills needed to implement and extend algorithms from scratch.
+
+## Completed Work
+
+- [x] Exploratory data analysis and selection of the KA32 strain.
+- [x] Initial cleaning: missing targets, inoculum samples, and negative biomass measurements.
+- [x] Export of the cleaned pond dataset (4,580 observations, 30 original columns).
+- [x] Selection of six operating features and AFDW.g.L as the target.
+- [x] Missing-feature filtering, retaining observations with at most one missing input.
+- [x] Grouped splitting by SiteID and ExperimentID to separate experimental runs.
+- [x] Training-only standardization and KNN imputation (five neighbors as a starting choice).
+- [x] Preliminary OLS theory and a small NumPy implementation of the normal equations.
+- [x] Independent reconstruction of the linear regression notebook using Scikit-learn.
+- [x] Evaluation against a constant baseline, parity plots, residual analysis, and outlier investigation.
+
+### Current linear regression baseline
+
+| Metric | Training | Testing |
+|---|---:|---:|
+| Observations | 2,482 | 646 |
+| RMSE (g/L) | 0.1099 | 0.1004 |
+| R² | 0.0913 | 0.2063 |
+
+Constant baseline test RMSE: 0.112839 g/L. The revised linear model reduced RMSE by approximately 10.99% relative to that baseline. The largest squared residual accounted for 1.94% of test SSE, compared with 14.48% in the preliminary model. The test sets differ slightly, so the two models' metrics do not prove improved generalization.
+
+The current notebook is complete as an exploratory linear regression baseline. The full OLS derivation and numerical solvers remain topics to revisit.
+
+## Learning Workflow
+
+For each new model:
+
+1. Understand the intuition, assumptions, and purpose of the algorithm.
+2. Derive the key equations at an appropriate mathematical level.
+3. Implement the core method from scratch with NumPy on a small example when practical.
+4. Compare with a library implementation.
+5. Apply the method to the algae dataset.
+6. Evaluate, diagnose, and interpret the model from a chemical engineering perspective.
+7. Document conclusions, limitations, and decisions in Markdown cells.
+
+## Next: Polynomial Regression
+
+Suggested notebook: `polynomial_regression/polynomial_regression.ipynb`.
+
+- [ ] Understand why a polynomial can be nonlinear in the input but linear in its coefficients.
+- [ ] Revisit the OLS objective, vector norms, design matrix, gradient, and normal equations.
+- [ ] Construct polynomial features manually using NumPy, including interaction terms.
+- [ ] Fit a small polynomial example using least squares and compare with Scikit-learn's PolynomialFeatures and LinearRegression.
+- [ ] Understand underfitting, overfitting, and the bias-variance tradeoff.
+- [ ] Establish a grouped validation procedure on the training data; fit preprocessing separately within each fold.
+- [ ] Compare the linear model with modest polynomial degrees (start with degree 2) using the same validation groups.
+- [ ] Evaluate performance, inspect residuals, and interpret limitations.
+
+**Key question:** Can nonlinear feature transformations capture relationships between cultivation conditions and biomass that the linear model misses?
+
+## Subsequent Milestones
+
+| Stage | Mathematical focus | Implementation and research objective |
+|---|---|---|
+| 3. Regularized regression | L1/L2 penalties, norms, bias-variance tradeoff | Ridge and Lasso; control complexity and tune penalties using grouped validation |
+| 4. Numerical optimization and linear algebra | Matrix derivatives, gradients, conditioning, rank, QR and SVD | Revisit stable least-squares solvers; implement gradient descent and compare it with analytical/numerical solutions |
+| 5. Model comparison and hyperparameter tuning | Cross-validation, uncertainty in scores, error tradeoffs | Compare candidate models and KNN imputation choices; median imputation can be a simple comparator |
+| 6. Feature engineering and scientific modeling | Time dependence, interactions, mass balances, growth kinetics | Investigate whether weather, irradiance, initial biomass, and other measurements can improve predictions without leakage |
+| 7. Gaussian process regression | Probability distributions, covariance matrices, kernels, Cholesky factorization, conditioning, predictive mean and variance | Implement a small GP from scratch; compare with Scikit-learn; scale to the algae dataset as appropriate |
+| 8. Bayesian optimization | Bayesian inference, exploration vs. exploitation, acquisition functions, constrained optimization | Implement an acquisition function on a simple test problem; explore feasible cultivation conditions using a validated surrogate |
+| 9. Custom and physics-informed models | Biomass balances, Monod kinetics, constrained optimization, hybrid modeling | Investigate whether mechanistic equations or physical constraints can improve predictions; test ideas against established baselines |
+
+The ordering is flexible. We'll revisit mathematical prerequisites as they become useful rather than treating them as a separate course that must be completed first. Simple tree-based models may be considered as additional benchmarks if they help answer the research question.
+
+## Mathematical Foundations to Revisit Along the Way
+
+- Linear algebra: matrix operations, vector norms, rank, inverses, eigenvalues, QR, SVD, Cholesky.
+- Calculus: partial derivatives, gradients, chain rule, matrix differentiation.
+- Probability and statistics: distributions, covariance, conditional probability, uncertainty, and evaluation metrics.
+- Numerical methods: stability, conditioning, floating-point precision, and iterative optimization.
+
+## Research and Validation Rules
+
+- Preserve the original datasets. Keep cleaned data separate from model-specific transformations.
+- Keep the experimental identifiers and original row labels for traceability.
+- Separate related experiments using groups; fit preprocessing on training data only, including within validation folds.
+- Use identical validation splits and comparable metrics when comparing algorithms. Tune hyperparameters on training-side validation, not the test set.
+- The original test groups have already informed exploratory cleaning and diagnostics. Treat those scores as exploratory. Reserve genuinely unseen experimental groups for final evaluation if feasible; otherwise explicitly report the evaluation limitation.
+- Review outliers based on measurement quality and the scientific scope, not merely because they reduce model scores.
+- Distinguish predictive associations from causal effects. A model fitted to historical observations cannot by itself establish that changing an operating condition improves cultivation.
+- Before Bayesian optimization, define a meaningful objective (e.g., biomass productivity rather than concentration alone), practical constraints, and operating ranges. Validate recommendations experimentally; avoid unsupported extrapolation.
+
+## Project Organization
+
+Keep existing files and folders. Suggested future notebooks, created only when needed:
+
+```text
+Datasets/                 # Original datasets and documentation
+initial_analysis/         # Exploratory work, cleaning, and initial theory
+cleaned_data/             # Cleaned data with metadata retained
+linear_regression/        # Completed baseline notebook
+polynomial_regression/    # Next notebook
+regularized_regression/   # Future
+gaussian_process/         # Future
+bayesian_optimization/    # Future
+ML_ROADMAP.md
+```
+
+Progress is measured by the ability to explain a method, implement its essential steps, evaluate it fairly, and identify what it can and cannot tell us about the physical system — not by memorizing every command.
