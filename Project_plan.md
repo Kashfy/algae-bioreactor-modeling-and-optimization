@@ -66,17 +66,24 @@ Still open:
 
 Investigate whether Ridge and Lasso can reduce the overfitting seen in the polynomial models, using the same grouped validation (stage 3 below).
 
-## Subsequent Milestones
+## Roadmap
 
-| Stage | Mathematical focus | Implementation and research objective |
-|---|---|---|
-| 3. Regularized regression | L1/L2 penalties, norms, bias-variance tradeoff | Ridge and Lasso; control complexity and tune penalties using grouped validation |
-| 4. Numerical optimization and linear algebra | Matrix derivatives, gradients, conditioning, rank, QR and SVD | Revisit stable least-squares solvers; implement gradient descent and compare it with analytical/numerical solutions |
-| 5. Model comparison and hyperparameter tuning | Cross-validation, uncertainty in scores, error tradeoffs | Compare candidate models and KNN imputation choices; median imputation can be a simple comparator |
-| 6. Feature engineering and scientific modeling | Time dependence, interactions, mass balances, growth kinetics | Investigate whether weather, irradiance, initial biomass, and other measurements can improve predictions without leakage |
-| 7. Gaussian process regression | Probability distributions, covariance matrices, kernels, Cholesky factorization, conditioning, predictive mean and variance | Implement a small GP from scratch; compare with Scikit-learn; scale to the algae dataset as appropriate |
-| 8. Bayesian optimization | Bayesian inference, exploration vs. exploitation, acquisition functions, constrained optimization | Implement an acquisition function on a simple test problem; explore feasible cultivation conditions using a validated surrogate |
-| 9. Custom and physics-informed models | Biomass balances, Monod kinetics, constrained optimization, hybrid modeling | Investigate whether mechanistic equations or physical constraints can improve predictions; test ideas against established baselines |
+| Stage | Status | Mathematical focus | Implementation and research objective |
+|---|---|---|---|
+| 1. Linear regression and OLS | Completed | OLS objective, normal equations | NumPy and Scikit-learn baseline on the pond data |
+| 2. Polynomial regression and grouped cross-validation | Completed | Polynomial features, design matrix, least squares | Compare degrees 1 to 3 on the same validation groups |
+| 3. Regularized regression: Ridge and Lasso | Up next | L1/L2 penalties, norms, bias-variance tradeoff | Control complexity and tune penalties using grouped validation |
+| 4. Numerical optimization and gradient descent | Planned | Matrix derivatives, gradients, conditioning, rank, QR and SVD | Revisit stable least-squares solvers; implement gradient descent and compare it with analytical/numerical solutions |
+| 5. Neural networks: MLPs and backpropagation | Planned | Chain rule, activation functions, loss gradients | Implement a small MLP with backpropagation from scratch; compare with a library implementation and the earlier baselines |
+| 6. Gaussian process regression | Planned | Probability distributions, covariance matrices, kernels, Cholesky factorization, conditioning, predictive mean and variance | Implement a small GP from scratch; compare with Scikit-learn; scale to the algae dataset as appropriate |
+| 7. Bayesian optimization | Planned | Bayesian inference, exploration vs. exploitation, acquisition functions, constrained optimization | Implement an acquisition function on a simple test problem; explore feasible cultivation conditions using a validated surrogate |
+| 8. Monod kinetics and mechanistic reactor modeling | Planned | Growth kinetics, biomass balances, time dependence | Build a mechanistic growth model and compare it with the pond data |
+| 9. Hybrid and physics-informed machine learning | Planned | Constrained optimization, hybrid modeling | Investigate whether mechanistic equations or physical constraints can improve predictions; test ideas against established baselines |
+
+Carried over from the earlier stage list, to pick up where they fit:
+
+- Compare candidate models and KNN imputation choices; median imputation can be a simple comparator.
+- Investigate whether weather, irradiance, initial biomass, and other measurements can improve predictions without leakage.
 
 The ordering is flexible. We'll revisit mathematical prerequisites as they become useful rather than treating them as a separate course that must be completed first. Simple tree-based models may be considered as additional benchmarks if they help answer the research question.
 
