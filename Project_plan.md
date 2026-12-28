@@ -47,13 +47,13 @@ Notebook: `polynomial_regression/polynomial_regression.ipynb`.
 
 - [x] Understand why a polynomial can be nonlinear in the input but linear in its coefficients.
 - [x] Revisit the OLS objective, vector norms, design matrix, gradient, and normal equations.
+- [x] Construct polynomial features manually using NumPy (done in a separate notebook outside this project).
 - [x] Establish a grouped validation procedure on the training data; fit preprocessing separately within each fold.
 - [x] Compare the linear model with polynomial degrees 2 and 3 using the same validation groups.
 - [x] Evaluate performance, identify overfitting, and interpret limitations.
 
 Still open:
 
-- [ ] Construct polynomial features manually using NumPy, including interaction terms.
 - [ ] Fit a small polynomial example using least squares and compare with Scikit-learn's PolynomialFeatures and LinearRegression.
 - [ ] Revisit underfitting and the bias-variance tradeoff.
 - [ ] Inspect residuals.
