@@ -53,9 +53,12 @@ The detailed instrumentation data (`ATP3-UFS-Instrumentation.csv`, 106 MB) is st
 ## Planned work
 
 - Regularized regression (Ridge and Lasso)
+- Numerical optimization and gradient descent
+- Neural networks (MLPs and backpropagation)
 - Gaussian process regression
 - Bayesian optimization of operating conditions
 - Monod kinetics and mechanistic modeling
+- Hybrid and physics-informed machine learning
 
 ## Data source
 
