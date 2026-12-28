@@ -41,20 +41,30 @@ For each new model:
 6. Evaluate, diagnose, and interpret the model from a chemical engineering perspective.
 7. Document conclusions, limitations, and decisions in Markdown cells.
 
-## Next: Polynomial Regression
+## Polynomial Regression
 
-Suggested notebook: `polynomial_regression/polynomial_regression.ipynb`.
+Notebook: `polynomial_regression/polynomial_regression.ipynb`.
 
-- [ ] Understand why a polynomial can be nonlinear in the input but linear in its coefficients.
-- [ ] Revisit the OLS objective, vector norms, design matrix, gradient, and normal equations.
+- [x] Understand why a polynomial can be nonlinear in the input but linear in its coefficients.
+- [x] Revisit the OLS objective, vector norms, design matrix, gradient, and normal equations.
+- [x] Establish a grouped validation procedure on the training data; fit preprocessing separately within each fold.
+- [x] Compare the linear model with polynomial degrees 2 and 3 using the same validation groups.
+- [x] Evaluate performance, identify overfitting, and interpret limitations.
+
+Still open:
+
 - [ ] Construct polynomial features manually using NumPy, including interaction terms.
 - [ ] Fit a small polynomial example using least squares and compare with Scikit-learn's PolynomialFeatures and LinearRegression.
-- [ ] Understand underfitting, overfitting, and the bias-variance tradeoff.
-- [ ] Establish a grouped validation procedure on the training data; fit preprocessing separately within each fold.
-- [ ] Compare the linear model with modest polynomial degrees (start with degree 2) using the same validation groups.
-- [ ] Evaluate performance, inspect residuals, and interpret limitations.
+- [ ] Revisit underfitting and the bias-variance tradeoff.
+- [ ] Inspect residuals.
 
 **Key question:** Can nonlinear feature transformations capture relationships between cultivation conditions and biomass that the linear model misses?
+
+**Result:** Not with plain OLS on these six features. Mean validation RMSE rose from 0.1163 g/L at degree 1 to 0.1328 at degree 2 and 0.2006 at degree 3, while training RMSE fell. Degree 1 was selected. This does not rule out nonlinear relationships in the data.
+
+## Next: Regularized Regression
+
+Investigate whether Ridge and Lasso can reduce the overfitting seen in the polynomial models, using the same grouped validation (stage 3 below).
 
 ## Subsequent Milestones
 
@@ -97,8 +107,8 @@ Datasets/                 # Original datasets and documentation
 initial_analysis/         # Exploratory work, cleaning, and initial theory
 cleaned_data/             # Cleaned data with metadata retained
 linear_regression/        # Completed baseline notebook
-polynomial_regression/    # Next notebook
-regularized_regression/   # Future
+polynomial_regression/    # Completed degree comparison
+regularized_regression/   # Next notebook
 gaussian_process/         # Future
 bayesian_optimization/    # Future
 ML_ROADMAP.md

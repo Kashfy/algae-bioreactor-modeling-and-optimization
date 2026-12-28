@@ -13,6 +13,7 @@ The current work predicts biomass concentration (AFDW, g/L) for the KA32 strain 
 | `Cleaned Data/` | Cleaned KA32 pond data |
 | `initial_analysis/` | Exploratory analysis, data cleaning, OLS theory, and a first model, with the CSVs it uses |
 | `linear_regression/` | Linear regression baseline with scikit-learn, with the CSV it uses |
+| `polynomial_regression/` | Polynomial regression (degrees 1 to 3) compared with grouped cross-validation, with the CSV it uses |
 | `Project_plan.md` | Roadmap and validation rules |
 
 ## Current results
@@ -26,6 +27,16 @@ Linear regression, split by site and experiment so related observations stay on 
 | R² | 0.0913 | 0.2063 |
 
 Predicting a constant gives a test RMSE of 0.1128 g/L, so the linear model improves on it by about 11%. These scores are exploratory, since the test groups also informed the data cleaning.
+
+Polynomial regression, compared with five-fold grouped cross-validation on the training data:
+
+| Degree | Mean training RMSE (g/L) | Mean validation RMSE (g/L) |
+|---:|---:|---:|
+| 1 | 0.1090 | 0.1163 |
+| 2 | 0.1014 | 0.1328 |
+| 3 | 0.0849 | 0.2006 |
+
+Higher degrees fit the training data better but predict held-out experiments worse, so degree 1 was selected, which is the linear model above. The cross-validation scores can vary slightly between setups, because some experiments have the same number of rows and `GroupKFold` can assign them to different folds.
 
 ## Running the notebooks
 
@@ -41,7 +52,7 @@ The detailed instrumentation data (`ATP3-UFS-Instrumentation.csv`, 106 MB) is st
 
 ## Planned work
 
-- Polynomial and regularized regression
+- Regularized regression (Ridge and Lasso)
 - Gaussian process regression
 - Bayesian optimization of operating conditions
 - Monod kinetics and mechanistic modeling
