@@ -15,7 +15,6 @@ The current work predicts biomass concentration (AFDW, g/L) for the KA32 strain 
 | `linear_regression/` | Linear regression baseline with scikit-learn, with the CSV it uses |
 | `polynomial_regression/` | Polynomial regression (degrees 1 to 3) compared with grouped cross-validation, with the CSV it uses |
 | `regularized_regression/` | Ridge and Lasso regression tuned with grouped cross-validation, with the CSV it uses |
-| `Project_plan.md` | Roadmap and validation rules |
 
 ## Current results
 
