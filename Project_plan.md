@@ -62,9 +62,22 @@ Still open:
 
 **Result:** Not with plain OLS on these six features. Mean validation RMSE rose from 0.1163 g/L at degree 1 to 0.1328 at degree 2 and 0.2006 at degree 3, while training RMSE fell. Degree 1 was selected. This does not rule out nonlinear relationships in the data.
 
-## Next: Regularized Regression
+## Regularized Regression
 
-Investigate whether Ridge and Lasso can reduce the overfitting seen in the polynomial models, using the same grouped validation (stage 3 below).
+Notebook: `regularized_regression/regularized_regression.ipynb`.
+
+- [x] Study L1 and L2 penalties, vector norms, soft thresholding, and coordinate descent.
+- [x] Derive the Ridge solution and work small Ridge and Lasso examples by hand.
+- [x] Tune the polynomial degree and penalty strength with grouped cross-validation on the training data.
+- [x] Compare Ridge and Lasso with the linear regression baseline and interpret limitations.
+
+**Key question:** Can Ridge and Lasso reduce the overfitting seen in the polynomial models?
+
+**Result:** Yes, in cross-validation. At degree 3, mean validation RMSE fell from 0.2006 g/L with plain OLS to 0.1105 with Lasso, which was the lowest of all the models and kept 6 of 83 polynomial features. The best Ridge model was degree 1, at 0.1145. On the test set, OLS still had the lowest RMSE (0.1004, compared with 0.1034 for Ridge and 0.1033 for Lasso), so the improvement did not carry over to those experiments.
+
+## Next: Numerical Optimization and Gradient Descent
+
+Revisit stable least-squares solvers, then implement gradient descent and compare it with the analytical and numerical solutions (stage 4 below).
 
 ## Roadmap
 
@@ -72,8 +85,8 @@ Investigate whether Ridge and Lasso can reduce the overfitting seen in the polyn
 |---|---|---|---|
 | 1. Linear regression and OLS | Completed | OLS objective, normal equations | NumPy and Scikit-learn baseline on the pond data |
 | 2. Polynomial regression and grouped cross-validation | Completed | Polynomial features, design matrix, least squares | Compare degrees 1 to 3 on the same validation groups |
-| 3. Regularized regression: Ridge and Lasso | Up next | L1/L2 penalties, norms, bias-variance tradeoff | Control complexity and tune penalties using grouped validation |
-| 4. Numerical optimization and gradient descent | Planned | Matrix derivatives, gradients, conditioning, rank, QR and SVD | Revisit stable least-squares solvers; implement gradient descent and compare it with analytical/numerical solutions |
+| 3. Regularized regression: Ridge and Lasso | Completed | L1/L2 penalties, norms, bias-variance tradeoff | Control complexity and tune penalties using grouped validation |
+| 4. Numerical optimization and gradient descent | Up next | Matrix derivatives, gradients, conditioning, rank, QR and SVD | Revisit stable least-squares solvers; implement gradient descent and compare it with analytical/numerical solutions |
 | 5. Neural networks: MLPs and backpropagation | Planned | Chain rule, activation functions, loss gradients | Implement a small MLP with backpropagation from scratch; compare with a library implementation and the earlier baselines |
 | 6. Gaussian process regression | Planned | Probability distributions, covariance matrices, kernels, Cholesky factorization, conditioning, predictive mean and variance | Implement a small GP from scratch; compare with Scikit-learn; scale to the algae dataset as appropriate |
 | 7. Bayesian optimization | Planned | Bayesian inference, exploration vs. exploitation, acquisition functions, constrained optimization | Implement an acquisition function on a simple test problem; explore feasible cultivation conditions using a validated surrogate |
@@ -115,7 +128,7 @@ initial_analysis/         # Exploratory work, cleaning, and initial theory
 cleaned_data/             # Cleaned data with metadata retained
 linear_regression/        # Completed baseline notebook
 polynomial_regression/    # Completed degree comparison
-regularized_regression/   # Next notebook
+regularized_regression/   # Completed Ridge and Lasso comparison
 gaussian_process/         # Future
 bayesian_optimization/    # Future
 ML_ROADMAP.md

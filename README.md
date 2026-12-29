@@ -14,6 +14,7 @@ The current work predicts biomass concentration (AFDW, g/L) for the KA32 strain 
 | `initial_analysis/` | Exploratory analysis, data cleaning, OLS theory, and a first model, with the CSVs it uses |
 | `linear_regression/` | Linear regression baseline with scikit-learn, with the CSV it uses |
 | `polynomial_regression/` | Polynomial regression (degrees 1 to 3) compared with grouped cross-validation, with the CSV it uses |
+| `regularized_regression/` | Ridge and Lasso regression tuned with grouped cross-validation, with the CSV it uses |
 | `Project_plan.md` | Roadmap and validation rules |
 
 ## Current results
@@ -38,6 +39,18 @@ Polynomial regression, compared with five-fold grouped cross-validation on the t
 
 Higher degrees fit the training data better but predict held-out experiments worse, so degree 1 was selected, which is the linear model above. The cross-validation scores can vary slightly between setups, because some experiments have the same number of rows and `GroupKFold` can assign them to different folds.
 
+Ridge and Lasso regression, with the degree (1 to 3) and penalty strength tuned by the same cross-validation:
+
+| Metric | OLS | Ridge | Lasso |
+|---|---:|---:|---:|
+| Selected degree | 1 | 1 | 3 |
+| Mean validation RMSE (g/L) | 0.1163 | 0.1145 | 0.1105 |
+| Training RMSE (g/L) | 0.1099 | 0.1106 | 0.1059 |
+| Testing RMSE (g/L) | 0.1004 | 0.1034 | 0.1033 |
+| Testing R² | 0.2063 | 0.1582 | 0.1608 |
+
+Lasso had the lowest validation RMSE, about 5% below OLS, and kept only 6 of the 83 degree 3 polynomial features. However, OLS still had the lowest RMSE on the test set, so the cross-validation improvement did not carry over to those experiments.
+
 ## Running the notebooks
 
 Each notebook folder contains the CSV files its notebook needs, so the notebooks run as is after installing the requirements:
@@ -52,7 +65,6 @@ The detailed instrumentation data (`ATP3-UFS-Instrumentation.csv`, 106 MB) is st
 
 ## Planned work
 
-- Regularized regression (Ridge and Lasso)
 - Numerical optimization and gradient descent
 - Neural networks (MLPs and backpropagation)
 - Gaussian process regression
