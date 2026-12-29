@@ -52,10 +52,10 @@ Notebook: `polynomial_regression/polynomial_regression.ipynb`.
 - [x] Establish a grouped validation procedure on the training data; fit preprocessing separately within each fold.
 - [x] Compare the linear model with polynomial degrees 2 and 3 using the same validation groups.
 - [x] Evaluate performance, identify overfitting, and interpret limitations.
+- [x] Revisit underfitting and the bias-variance tradeoff (covered in the regularized regression notebook).
 
 Still open:
 
-- [ ] Revisit underfitting and the bias-variance tradeoff.
 - [ ] Inspect residuals.
 
 **Key question:** Can nonlinear feature transformations capture relationships between cultivation conditions and biomass that the linear model misses?
