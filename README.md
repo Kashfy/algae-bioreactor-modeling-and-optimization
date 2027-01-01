@@ -15,6 +15,7 @@ The current work predicts biomass concentration (AFDW, g/L) for the KA32 strain 
 | `linear_regression/` | Linear regression baseline with scikit-learn, with the CSV it uses |
 | `polynomial_regression/` | Polynomial regression (degrees 1 to 3) compared with grouped cross-validation, with the CSV it uses |
 | `regularized_regression/` | Ridge and Lasso regression tuned with grouped cross-validation, with the CSV it uses |
+| `numerical_optimization_and_gradient_descent/` | Normal equations, QR, SVD, and gradient descent compared on the linear regression model, with the CSV it uses |
 
 ## Current results
 
@@ -50,6 +51,17 @@ Ridge and Lasso regression, with the degree (1 to 3) and penalty strength tuned 
 
 Lasso had the lowest validation RMSE, about 5% below OLS, and kept only 6 of the 83 degree 3 polynomial features. However, OLS still had the lowest RMSE on the test set, so the cross-validation improvement did not carry over to those experiments.
 
+Numerical optimization, solving the linear regression model above with four methods:
+
+| Method | Training RMSE (g/L) | Testing RMSE (g/L) | Mean solve time |
+|---|---:|---:|---:|
+| Normal equations | 0.1099 | 0.1004 | 34.7 µs |
+| QR decomposition | 0.1099 | 0.1004 | 179 µs |
+| SVD | 0.1099 | 0.1004 | 207 µs |
+| Gradient descent (500 iterations) | 0.1099 | 0.1004 | 20.2 ms |
+
+All four methods gave the same coefficients, so the choice of solver does not change the predictions. Standardizing the features reduced the condition number of the design matrix from 2,563 to 1.89, measured on the training rows with no missing values. As a result, gradient descent converged quickly, and its training MSE matched the final value to six decimal places by the fifth iteration. The solve times are from one machine and will vary.
+
 ## Running the notebooks
 
 Each notebook folder contains the CSV files its notebook needs, so the notebooks run as is after installing the requirements:
@@ -64,7 +76,6 @@ The detailed instrumentation data (`ATP3-UFS-Instrumentation.csv`, 106 MB) is st
 
 ## Planned work
 
-- Numerical optimization and gradient descent
 - Neural networks (MLPs and backpropagation)
 - Gaussian process regression
 - Bayesian optimization of operating conditions
